@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { SITE_CONFIG, getWhatsAppBookingUrl } from '../config';
 
@@ -6,6 +6,22 @@ export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const [videoFailed, setVideoFailed] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl || videoFailed || prefersReducedMotion) return;
+
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+
+    const playPromise = videoEl.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        setVideoFailed(true);
+      });
+    }
+  }, [videoFailed, prefersReducedMotion]);
 
   return (
     <section
@@ -16,16 +32,17 @@ export function Hero() {
       <div className="absolute inset-0 overflow-hidden">
         {!videoFailed && !prefersReducedMotion ? (
           <video
+            ref={videoRef}
+            src={SITE_CONFIG.hero.backgroundVideo}
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
             poster={SITE_CONFIG.hero.backgroundPhoto.src}
             onError={() => setVideoFailed(true)}
             className="h-full w-full object-cover object-center"
-          >
-            <source src={SITE_CONFIG.hero.backgroundVideo} type="video/mp4" />
-          </video>
+          />
         ) : !imgFailed ? (
           <img
             src={SITE_CONFIG.hero.backgroundPhoto.src}

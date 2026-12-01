@@ -31,13 +31,17 @@ export function ContactSection() {
     const url = getWhatsAppBookingUrl(parts.join('\n'));
     setPreparedUrl(url);
 
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    try {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch {
+      // Fallback link remains rendered below the submit button
+    }
   };
 
   return (
