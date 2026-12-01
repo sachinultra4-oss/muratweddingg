@@ -1,0 +1,6 @@
+{
+  "name": "Muhurat Wedding",
+  "description": "Wedding photography and cinematography studio capturing real, modern, candid weddings worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
