@@ -50,9 +50,9 @@ export const SITE_CONFIG = {
 
   contact: {
     /** WhatsApp number with country code, digits only */
-    whatsappNumber: '919876543210',
-    phoneHref: 'tel:+919876543210',
-    phoneDisplay: '+91 98765 43210',
+    whatsappNumber: '917773977664',
+    phoneHref: 'tel:+917773977664',
+    phoneDisplay: '+91 77739 77664',
     instagramUrl: 'https://www.instagram.com/muhuratwedding/',
     instagramHandle: '@muhuratwedding',
     email: 'hello@muhuratwedding.com',
